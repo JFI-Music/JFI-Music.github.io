@@ -162,6 +162,7 @@ The originals remain untouched in `assets/`. The site consumes these smaller der
 - `destroy-the-girl-artwork.webp` and `dead-lovers-kill-final.webp` — layered biography artwork.
 - `jfi-live-poster.webp` — protected square-corner poster composition.
 - `j-disco-two-hands.webp` — tech/live performance image.
+- `jfi-disco-share-1200x630.jpg` — 1200×630 homepage link preview crop of `j-disco-two-hands.webp`.
 - `of-a-lifetime.webp`, `warrior-outside.webp`, and `fi-x4.webp` — gallery.
 - `our-name-is-jfi.webp` — footer artwork.
 - The “Perfect” live performance is embedded from the unlisted YouTube upload (`cW_MX0Fi5k4`) so viewers receive adaptive HD playback without adding the master video to the repository.
