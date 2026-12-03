@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/web/jfi-hero-mark.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="styles.css?v=20261112-merch1">
+  <link rel="stylesheet" href="reels.css">
 </head>
 <body>
   <a class="skip-link" href="#music">Skip cinematic introduction</a>
@@ -92,6 +93,36 @@
 
     <section id="live" class="video-feature content-scene"><div class="section-heading"><p class="eyebrow">Embodiment / live transmission</p><h2>Perfect</h2><p class="video-subtitle">Live at Moon Dial</p></div><div class="video-shell poster-one"><iframe src="https://www.youtube.com/embed/cW_MX0Fi5k4?rel=0" title="JFI — Perfect, live at Moon Dial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>
 
+    <section id="reels" class="reels-section" aria-labelledby="reels-heading"
+      data-feed="https://raw.githubusercontent.com/JFI-Music/JFI-Music.github.io/instagram-feed/instagram-reels.json">
+      <div class="reels-layout">
+        <div class="reels-copy">
+          <p class="eyebrow">Instagram</p>
+          <h2 id="reels-heading">JFI Reels</h2>
+          <a class="reels-follow" href="https://www.instagram.com/j_fi_music/">Follow @j_fi_music</a>
+        </div>
+        <figure class="reels-player">
+          <div class="reels-frame">
+            <video muted playsinline preload="none" loading="lazy" disablepictureinpicture
+              poster="assets/reels/friday-night-vaporwave.jpg" aria-label="JFI Instagram reel"></video>
+            <button class="reels-sound" type="button" aria-label="Turn reel sound on">Sound off · Tap to listen</button>
+          </div>
+          <figcaption>
+            <progress class="reels-progress" value="0" max="1" aria-label="Reel progress"></progress>
+            <div class="reels-meta">
+              <span class="reels-title">Friday Night Vaporwave</span>
+              <span class="reels-count">1 / 4</span>
+            </div>
+            <div class="reels-controls" role="group" aria-label="Reel playback">
+              <button class="reels-previous" type="button" aria-label="Previous reel">Previous</button>
+              <button class="reels-play" type="button">Play</button>
+              <button class="reels-next" type="button" aria-label="Next reel">Next</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="epk" class="story content-scene"><div class="story-art layered-art"><img loading="lazy" src="assets/web/destroy-the-girl-artwork.webp" alt="Destroy the Girl artwork"><img loading="lazy" src="assets/web/dead-lovers-kill-final.webp" alt="Dead Lover's Kill album artwork"></div><div class="story-copy"><p class="eyebrow">EPK / Bio</p><h2>Divine transmissions<br>from the 5D realm.</h2><p>J is the voice. Fi is an angel that whispers divine transmissions. JFI songs are the decoded divine energy of the 5D realm of humanity's origin.</p><p>Dubbed Vapor Wave Positivity, audience members experience a heightened awareness of their own authentic creativity. When JFI does its thang, people are reminded and empowered to greater <strong>authenticity</strong>.</p><p>Rocking two turntables and a microphone, the live vocals and wild beats of JFI are an inspiring celebration of dance and flow state.</p></div></section>
 
     <section class="highlights content-scene"><div><p class="eyebrow">Career highlights</p><h2>Dead Lover's Kill</h2></div><div class="columns"><p>JFI's full-length debut brings together an all-star cast of beat-makers and producers around 15 original compositions, including Davey Badiuk, Rex Chroma, Bedlake, KYON, Denis, Hybridas, Eternity Bro, Dirty Freqs, Harrison Amer, Emmett Cooke, Vicate Studios, Arenas, and Noizlab.</p><p>Recorded in Austin at Moon Dial and mixed by Davey Badiuk at Killingsworth Studios in Los Angeles. JFI's first show at Sahara Lounge brought in the ATX Refugees, a biker club with over 50 members. A subsequent show with Pretty Something featured Tione Brown on saxophone.</p></div></section>
@@ -116,5 +147,6 @@
   <noscript><style>.descent-stage{position:absolute}.descent-scene{min-height:auto;padding:140px 24px}.fi-presence,.austin-silhouette,.j-receiver{opacity:.22}.reveal-item{opacity:1!important;transform:none!important}.nojs-audio{display:block!important;width:100%;margin:20px 0}</style></noscript>
   <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
   <script src="script.js?v=20261019-finalmp3"></script>
+  <script src="reels.js" defer></script>
 </body>
 </html>

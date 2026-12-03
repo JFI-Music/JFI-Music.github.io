@@ -1,0 +1,142 @@
+.reels-section {
+  padding: clamp(4rem, 8vw, 8rem) 6vw;
+  scroll-margin-top: 5rem;
+  background: radial-gradient(ellipse at 66% 47%, #180e26 0%, #0b0711 43%, transparent 74%);
+}
+
+.reels-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 7rem);
+  max-width: 55rem;
+  margin-inline: auto;
+}
+
+.reels-copy h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5.6vw, 4.8rem);
+  line-height: .97;
+}
+
+.reels-copy .reels-follow {
+  display: inline-block;
+  padding-block: .65rem;
+  color: #e2c6ff;
+  font-size: .9rem;
+  text-underline-offset: .24em;
+}
+
+.reels-player {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.reels-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid #bc8cff63;
+  border-radius: 1.25rem;
+  background: #08060c;
+  box-shadow: 0 0 2.5rem #9758f332, 0 1.4rem 3.2rem #0009;
+}
+
+.reels-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reels-player :is(button, progress) {
+  display: none;
+}
+
+.reels-player.is-ready button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: .4rem .75rem;
+  border: 1px solid #c899ff58;
+  border-radius: 999px;
+  background: #100a1c;
+  color: #f9f1ff;
+  font: 500 .875rem/1.2 Montserrat, sans-serif;
+  cursor: pointer;
+}
+
+.reels-player.is-ready .reels-sound {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  width: 100%;
+  padding: 1rem .75rem;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(transparent 74%, #08050be8);
+}
+
+.reels-player.is-ready button:focus-visible,
+.reels-follow:focus-visible {
+  outline: 2px solid #e2c6ff;
+  outline-offset: 2px;
+}
+
+.reels-player.is-ready .reels-sound:focus-visible {
+  outline-offset: -5px;
+}
+
+.reels-player.is-ready .reels-progress {
+  display: block;
+  width: 100%;
+  height: .3rem;
+  margin: .75rem 0;
+  accent-color: #bc8cff;
+}
+
+.reels-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  margin-block: .65rem;
+  font-size: .875rem;
+}
+
+.reels-count {
+  flex-shrink: 0;
+  color: #c6b7d2;
+  font-variant-numeric: tabular-nums;
+}
+
+.reels-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+@media (max-width: 640px) {
+  .reels-section {
+    padding-block: 2.5rem 4rem;
+  }
+
+  .reels-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .reels-copy {
+    text-align: center;
+  }
+
+  .reels-player {
+    max-width: 16rem;
+  }
+}

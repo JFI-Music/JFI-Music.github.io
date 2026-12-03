@@ -1,0 +1,45 @@
+name: Sync Instagram reels
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-reels-feed
+
+jobs:
+  sync:
+    if: vars.INSTAGRAM_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Read public videos from Instagram
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node .github/scripts/instagram-reels.mjs > "$RUNNER_TEMP/instagram-reels.json"
+      - name: Publish feed JSON
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=instagram-feed
+          path="repos/$GITHUB_REPOSITORY/contents/instagram-reels.json"
+          refs="repos/$GITHUB_REPOSITORY/git/refs"
+          if ! gh api "$refs/heads/$branch" --silent; then
+            gh api "$refs" --method POST -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          existing=$(gh api "$path?ref=$branch" --jq .sha 2>/dev/null || true)
+          if [[ "$existing" == "$(git hash-object "$RUNNER_TEMP/instagram-reels.json")" ]]; then exit 0; fi
+          args=()
+          if [[ -n "$existing" ]]; then args+=(-f sha="$existing"); fi
+          gh api "$path" --method PUT \
+            -f branch="$branch" \
+            -f message="Refresh Instagram video feed" \
+            -f content="$(base64 -w0 "$RUNNER_TEMP/instagram-reels.json")" \
+            "${args[@]}" --silent
