@@ -96,6 +96,22 @@ nav a:hover::after,nav a:focus-visible::after { transform:scaleX(1); }
 .feature-copy>p:not(.eyebrow) { color:var(--muted); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
 
 /* Players */
+.news { padding:145px clamp(24px,8vw,140px); scroll-margin-top:70px; overflow:hidden; border-bottom:1px solid var(--line); background:radial-gradient(circle at 72% 18%,#251039,#07050a 43%,#040305 75%); }
+.news .section-heading { text-align:center; }
+.news .section-heading p:last-child { max-width:650px; margin:0 auto; color:var(--muted); }
+.news-grid { max-width:1200px; margin:62px auto 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.news-card { position:relative; min-height:360px; display:flex; flex-direction:column; padding:34px; overflow:hidden; border:1px solid #4a365f; border-radius:var(--radius-lg); background:linear-gradient(145deg,#120a19e8,#070509f2); box-shadow:0 22px 65px #0007,0 0 38px #925cff12; }
+.news-card::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,var(--violet),var(--pink)); }
+.news-card::after { content:""; position:absolute; width:180px; aspect-ratio:1; right:-85px; bottom:-100px; border-radius:50%; background:var(--news-glow,#925cff); opacity:.13; filter:blur(24px); }
+.news-card--live { --news-glow:#ff3f9f; }
+.news-card--connection { --news-glow:#ffd36a; }
+.news-card--radio { --news-glow:#55ceff; }
+.news-meta { display:flex; justify-content:space-between; gap:18px; margin:0 0 56px; color:#b9a8ca; font-size:.61rem; letter-spacing:.16em; text-transform:uppercase; }
+.news-meta span:last-child { text-align:right; }
+.news-card h3 { position:relative; z-index:1; margin:0 0 22px; font:500 clamp(1.25rem,2vw,1.85rem)/1.22 Orbitron,sans-serif; letter-spacing:-.02em; text-transform:uppercase; }
+.news-card h3 em { color:#d4b8ff; font-style:normal; }
+.news-card>p:last-child { position:relative; z-index:1; margin:auto 0 0; color:#aca5b1; font-size:.87rem; line-height:1.75; }
+
 .playlist-section { padding:150px 24px 170px; overflow:hidden; border-bottom:1px solid var(--line); background:radial-gradient(circle at 50% 38%,#17091f,#050406 45%); }
 .player-heading { text-align:center; }
 .player-heading h2 { font-size:clamp(2rem,4vw,4.6rem); }
@@ -238,6 +254,9 @@ footer>p:not(.thank-you,.copyright) { max-width:840px; margin:0 auto 25px; color
 
 @media (max-width:800px) {
   .site-header { height:66px; padding:0 20px; }
+  .news { padding:110px 20px; }
+  .news-grid { grid-template-columns:1fr; }
+  .news-card { min-height:300px; padding:28px; }
   .menu-toggle { display:block; }
   .merch-orbit { left:14px; bottom:14px; min-height:39px; padding:7px 12px 7px 8px; }
   .merch-orbit img { width:30px; }

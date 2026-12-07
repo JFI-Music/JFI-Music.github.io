@@ -26,12 +26,16 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
 
 /* Music players */
 const playlist = [
-  { title:'Yet to Become', file:'assets/musicPlayerAssets/01-yet-to-become.mp3', duration:'03:11' },
-  { title:'Destroy the Girl', file:'assets/musicPlayerAssets/02-destroy-the-girl.mp3', duration:'04:06' },
-  { title:'Every Thousand Years', file:'assets/musicPlayerAssets/03-every-thousand-years.mp3', duration:'03:34' },
-  { title:'My Origin Story', file:'assets/musicPlayerAssets/04-my-origin-story.mp3', duration:'03:26' },
-  { title:'Perfect', file:'assets/musicPlayerAssets/05-perfect.mp3', duration:'04:05' },
-  { title:'City of the Violet Crown', file:'assets/musicPlayerAssets/06-city-of-the-violet-crown.mp3', duration:'03:55' },
+  { title:'City of the Violet Crown', file:'assets/musicPlayerAssets/01-city-of-the-violet-crown.mp3?v=20261125', duration:'03:55' },
+  { title:'Every 1000 Years', file:'assets/musicPlayerAssets/02-every-1000-years.mp3?v=20261206', duration:'03:58' },
+  { title:'Warrior Outside', file:'assets/musicPlayerAssets/05-warrior-outside.mp3?v=20261125', duration:'02:55' },
+  { title:'Destroy the Girl', file:'assets/musicPlayerAssets/06-destroy-the-girl.mp3?v=20261125', duration:'04:06' },
+  { title:'Perfect', file:'assets/musicPlayerAssets/08-perfect.mp3?v=20261125', duration:'04:05' },
+  { title:'Time for Our Love', file:'assets/musicPlayerAssets/10-time-for-our-love.mp3?v=20261125', duration:'03:23' },
+  { title:'My Origin Story', file:'assets/musicPlayerAssets/10-my-origin-story.mp3?v=20261125', duration:'03:26' },
+  { title:'Of a Lifetime', file:'assets/musicPlayerAssets/11-of-a-lifetime.mp3?v=20261125', duration:'05:17' },
+  { title:'Yet to Become', file:'assets/musicPlayerAssets/12-yet-to-become.mp3?v=20261125', duration:'03:11' },
+  { title:'So Speaks the Truth', file:'assets/musicPlayerAssets/13-so-speaks-the-truth.mp3?v=final-master-v1', duration:'05:00' },
 ];
 
 const player = document.querySelector('#playlist-audio');
@@ -445,7 +449,7 @@ document.addEventListener('visibilitychange',() => { if (!document.hidden && jou
 reducedMotion.addEventListener('change',requestJourneyFrame);
 
 /* Content reveals and scene-local animation pausing. */
-const revealItems = [...document.querySelectorAll('.section-heading,.music-player,.split > *,.video-shell,.story > *,.highlights > *,.gallery img,.audience-copy,.creator-copy,.contact > *,footer > *')];
+const revealItems = [...document.querySelectorAll('.section-heading,.news-card,.music-player,.split > *,.video-shell,.story > *,.highlights > *,.gallery img,.audience-copy,.creator-copy,.contact > *,footer > *')];
 revealItems.forEach((item,index) => {
   item.classList.add('reveal-item');
   if (item.matches('.split > :first-child,.story > :first-child')) item.classList.add('reveal-left');
