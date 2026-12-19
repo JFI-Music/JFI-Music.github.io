@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#08070b">
+<title>Private screening · JFI</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% 20%,#21152c,transparent 57%),#08070b;color:#f8f6fb;min-height:100svh;display:grid;place-items:center;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+main{width:min(92vw,1120px, max(680px,calc((100svh - 185px)*1.77778)));padding:24px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:18px}
+img{width:82px;height:55px;object-fit:contain}
+.label{color:#d6c5e6;font-size:11px;text-transform:uppercase;letter-spacing:.21em;display:flex;align-items:center;gap:10px}
+video{width:100%;display:block;aspect-ratio:16/9;background:black;box-shadow:0 14px 50px #0007;outline:1px solid #ffffff1f}
+footer{margin-top:17px}
+h1{font-size:clamp(22px,3vw,32px);font-weight:500;letter-spacing:-.035em;margin:0}
+span,p{color:#c6becf;font-size:14px}
+p{margin:12px 0 0}
+button{cursor:pointer;padding:10px 18px;font:inherit;border:1px solid #ffffff40;border-radius:30px;color:white;background:#342442;margin-top:14px}
+[hidden],p:empty{display:none}
+@media(max-width:540px){.label{font-size:10px}img{width:64px}span{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="/assets/web/jfi-hero-mark.webp" alt="JFI">
+<div class="label"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2"/><path d="M4 7V4a3 3 0 016 0v3M7 10v2"/></svg>Private screening</div>
+</header>
+<video controls playsinline disableremoteplayback hidden aria-label="JFI video"></video>
+<footer><h1>Private video</h1><span></span></footer>
+<p role="status">Opening video…</p>
+<button hidden>Try again</button>
+<noscript>Enable JavaScript to open this video.</noscript>
+</main>
+<script src="player.js"></script>
+</body>
+</html>
