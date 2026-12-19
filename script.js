@@ -26,16 +26,16 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
 
 /* Music players */
 const playlist = [
-  { title:'City of the Violet Crown', file:'assets/musicPlayerAssets/01-city-of-the-violet-crown.mp3?v=20261125', duration:'03:55' },
-  { title:'Every 1000 Years', file:'assets/musicPlayerAssets/02-every-1000-years.mp3?v=20261206', duration:'03:58' },
-  { title:'Warrior Outside', file:'assets/musicPlayerAssets/05-warrior-outside.mp3?v=20261125', duration:'02:55' },
-  { title:'Destroy the Girl', file:'assets/musicPlayerAssets/06-destroy-the-girl.mp3?v=20261125', duration:'04:06' },
-  { title:'Perfect', file:'assets/musicPlayerAssets/08-perfect.mp3?v=20261125', duration:'04:05' },
-  { title:'Time for Our Love', file:'assets/musicPlayerAssets/10-time-for-our-love.mp3?v=20261125', duration:'03:23' },
-  { title:'My Origin Story', file:'assets/musicPlayerAssets/10-my-origin-story.mp3?v=20261125', duration:'03:26' },
-  { title:'Of a Lifetime', file:'assets/musicPlayerAssets/11-of-a-lifetime.mp3?v=20261125', duration:'05:17' },
-  { title:'Yet to Become', file:'assets/musicPlayerAssets/12-yet-to-become.mp3?v=20261125', duration:'03:11' },
-  { title:'So Speaks the Truth', file:'assets/musicPlayerAssets/13-so-speaks-the-truth.mp3?v=final-master-v1', duration:'05:00' },
+  { title:'City of the Violet Crown', file:'assets/musicPlayerAssets/01-city-of-the-violet-crown.mp3?v=0fb8311c06a9', duration:'03:55' },
+  { title:'Every 1000 Years', file:'assets/musicPlayerAssets/02-every-1000-years.mp3?v=6f554f7f218c', duration:'03:58' },
+  { title:'Warrior Outside', file:'assets/musicPlayerAssets/05-warrior-outside.mp3?v=9766ec267322', duration:'02:55' },
+  { title:'Destroy the Girl', file:'assets/musicPlayerAssets/06-destroy-the-girl.mp3?v=8c2bd9f6bcf1', duration:'04:06' },
+  { title:'Perfect', file:'assets/musicPlayerAssets/08-perfect.mp3?v=80314fe8a46f', duration:'04:05' },
+  { title:'Time for Our Love', file:'assets/musicPlayerAssets/10-time-for-our-love.mp3?v=ceae9f0efc6b', duration:'03:23' },
+  { title:'My Origin Story', file:'assets/musicPlayerAssets/10-my-origin-story.mp3?v=040295e1f16e', duration:'03:26' },
+  { title:'Of a Lifetime', file:'assets/musicPlayerAssets/11-of-a-lifetime.mp3?v=97c4b3d64ee0', duration:'06:03' },
+  { title:'Yet to Become', file:'assets/musicPlayerAssets/12-yet-to-become.mp3?v=5a7af71a655c', duration:'03:11' },
+  { title:'So Speaks the Truth', file:'assets/musicPlayerAssets/13-so-speaks-the-truth.mp3?v=246594d2ccb9', duration:'05:00' },
 ];
 
 const player = document.querySelector('#playlist-audio');
