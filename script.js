@@ -107,7 +107,7 @@ progress.addEventListener('input', () => {
 
 const syncSingleButton = () => {
   singlePlay.textContent = singleAudio.paused ? '▶' : 'Ⅱ';
-  singlePlay.setAttribute('aria-label', `${singleAudio.paused ? 'Play' : 'Pause'} Warrior Outside`);
+  singlePlay.setAttribute('aria-label', `${singleAudio.paused ? 'Play' : 'Pause'} So Speaks the Truth`);
   singleShell.classList.toggle('is-playing', !singleAudio.paused);
 };
 
