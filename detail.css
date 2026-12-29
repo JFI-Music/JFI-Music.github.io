@@ -1,0 +1,33 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark; background:#050309; color:#fcf8ff; font: 16px/1.65 Montserrat, sans-serif}
+body {margin:0; background:radial-gradient(ellipse at 18% 42%,#32145677,transparent 54%); min-height:100svh}
+a {color:#dfc4ff; text-underline-offset:4px}
+a:hover {color:white}
+:focus-visible {outline:2px solid #ffcb75; outline-offset:5px}
+header,main,footer {width:min(1160px,90%); margin:auto}
+header,nav,footer,.links {display:flex; align-items:center; gap:clamp(12px,3vw,40px); flex-wrap:wrap}
+header,footer {justify-content:space-between; padding:24px 0; font-size:.8rem}
+header {border-bottom:1px solid #ffffff24}
+header img {width:82px; display:block; filter:brightness(1.7)}
+nav a {color:#f2e9ff; text-decoration:none}
+main {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(30px,6vw,94px); align-items:center; padding:clamp(50px,9vh,124px) 0}
+.art {display:block; width:100%; border-radius:16px; box-shadow:0 16px 74px #09030b; background:#07050b; max-height:70vh; object-fit:contain}
+.eyebrow, time {font-weight:600; font-size:.73rem; text-transform:uppercase; letter-spacing:.14em; color:#dfafff}
+h1 {font:600 clamp(2.4rem,4.55vw,4.35rem)/1.07 Orbitron,sans-serif; margin:.26em 0; letter-spacing:-.035em; text-wrap:balance; overflow-wrap:anywhere}
+p,li {color:#d4cddf}
+ul {padding-left:1.2rem}
+.price {font-size:1.2rem; font-weight:600; color:white}
+.links {gap:18px; font-size:.9rem; margin-top:24px}
+.primary {background:#e1cbff; color:#160522; padding:12px 22px; font-weight:600; border-radius:30px; text-decoration:none}
+.primary:hover {background:white; color:#160522}
+aside {margin-top:28px; border-top:1px solid #ffffff26; padding-top:20px}
+aside p {margin:6px 0; font-size:.85rem}
+footer {border-top:1px solid #ffffff24; padding-bottom:42px}
+@media(max-width:760px) {
+  header img {width:56px}
+  nav {gap:12px; font-size:.73rem}
+  main {grid-template-columns:1fr; padding:32px 0}
+  .art {width:min(76vw,340px); margin:auto; max-height:45svh}
+  h1 {font-size:clamp(2.1rem,8.8vw,3.6rem)}
+  header,footer {gap:14px}
+}

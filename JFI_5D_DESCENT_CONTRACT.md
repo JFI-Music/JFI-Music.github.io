@@ -252,3 +252,7 @@ Maintain a practical architecture guide covering scene/content mapping, animatio
 - Player halos react to playback state, but the main scroll canvas does not analyze live audio. Playback reactivity remains secondary to the narrative, as required.
 - There were no social or streaming links in the inventoried page to preserve. Add them later only as real destinations become available.
 - Automated browser tooling did not expose operating-system motion emulation. The reduced-motion media query and static composition were code-audited; a manual OS-level preference check remains a useful optional follow-up.
+
+## Search and press access · December 2026
+
+The opening scene keeps the scroll journey. It now exposes the press kit, listening link, release calendar and a 35-second silent film on the first screen. The film at `assets/web/descent.mp4` is a 1280 × 720 H.264 rendering of the existing seven scenes, requested only on activation. All scene text and the original scroll sequence remain available. Public release, show and shop detail pages use the approved artwork. The live show widget and lower concert imagery load near the relevant sections. See DESCENT_ARCHITECTURE.md for maintenance and measurement.

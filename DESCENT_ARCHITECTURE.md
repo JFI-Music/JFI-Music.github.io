@@ -99,3 +99,12 @@ GitHub Pages serves `main` from the repository root. No build command is require
 - Austin overlay: `.austin-silhouette { display:none; }`
 - One-time reveals: remove `reveal-ready` from the root or set `.reveal-item { opacity:1; transform:none; }`
 - Ambient loops: add `scene-dormant` to a scene to pause its loop; the intersection observer applies that state automatically when a scene leaves the extended viewport.
+
+## Public pages and measurement · December 2026
+
+- Publish static files on main as before. Keep `sitemap.xml` limited to canonical public pages. The homepage exposes the press kit, releases and the optional silent `assets/web/descent.mp4`. Lower concert images and the tour widget use intersection observers.
+- Release pages under `releases/` link to the album player. The signup link opens a release-update request in the visitor’s mail client. The published booking inbox receives requests only when sent. Process opt-ins and removals manually until an email platform is connected.
+- When a date is confirmed, add a page under `shows/` using the Dallas event as a template. Include the time zone, venue, current status and real ticket link. Link from the show list and sitemap. Bandsintown updates the widget separately. Keep past dates in the archive and remove expired ticket actions.
+- Each shop detail page and its corresponding entry in the shop ItemList must agree with Fourthwall. Add Offer only after checking availability, price, currency and checkout URL. Keep preview pricing clearly provisional.
+- `analytics.js` queues page_view, scroll at 90%, shop_click, press_kit_click, intro_click and signup_request. A signup click does not confirm subscription. Checkout clicks are not purchases. Without verified IDs these events stay in the current page. Set only JFI-owned public measurement IDs. Never paste access tokens into site files. The tour iframe has its own unrelated tagging.
+- When configured, optional tags load after visitor consent. Check for duplicate automatic scroll measurement in GA4 and verify page views and clicks in Realtime, Tag Assistant and Meta Test Events. Consent settings here govern JFI tags only. Test external integrations separately.

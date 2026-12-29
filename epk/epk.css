@@ -76,3 +76,21 @@ footer { display:flex; justify-content:space-between; padding:1.5rem 0 2.5rem; b
 @media (max-width:820px) { .site-header{padding-inline:24px} nav a:nth-child(2),nav a:nth-child(3){display:none}.hero{grid-template-columns:1fr;min-height:auto}.cover{max-width:560px;grid-row:1}.hero-copy{grid-row:2}.ruled-section,.video-section{grid-template-columns:1fr}.section-label{margin-bottom:1rem}.asset-grid{grid-template-columns:1fr} }
 @media (max-width:520px) { main,footer{width:min(calc(100% - 32px),var(--max))} h1{font-size:clamp(3.25rem,17vw,5rem)} .release-facts div{grid-template-columns:7.5rem 1fr}.actions,.button{width:100%}.button{justify-content:center}.highlights li strong{display:block;min-width:0;margin-bottom:.2rem}.asset-card{grid-template-columns:120px 1fr}.asset-card img{height:140px}footer{display:block;text-align:center} }
 @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} }
+
+section[id] {scroll-margin-top:95px}
+.press-lead {padding:clamp(42px,7vh,90px) 0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 70% 50%,#53209742,transparent 65%)}
+.press-lead h1 {font-size:clamp(4rem,8vw,7rem)}
+.press-lead>p {max-width:660px}
+.press-nav,.press-dates {display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px;font-size:.85rem}
+.press-nav a,.press-dates a {color:#e5cdff;text-underline-offset:5px}
+.track-name {margin-top:22px;font-size:clamp(2.7rem,7vw,6rem)}
+@media(max-width:560px){.press-dates{display:grid}.press-nav{gap:14px}.press-lead .button{width:auto}.press-lead .actions{gap:10px}.press-lead .button{padding:12px}.site-header nav{gap:12px}.site-header nav a{font-size:.59rem}}
+main {overflow-wrap:anywhere}
+.hero > *, .ruled-section > *, .video-section > *, .asset-grid > * {min-width:0}
+@media(max-width:520px) {
+  .section-copy h2 {font-size:clamp(1.8rem,8.6vw,2.8rem)}
+  .asset-card span {padding:14px}
+  .release-facts div {grid-template-columns:34% minmax(0,1fr)}
+  .contact-links {flex-wrap:wrap}
+}
+@media(max-width:520px){.cover::before{inset:-12px}}

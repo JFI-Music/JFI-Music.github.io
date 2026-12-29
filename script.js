@@ -480,3 +480,38 @@ ambientScenes.forEach((scene) => ambientObserver.observe(scene));
 resizeCanvas();
 requestJourneyFrame();
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+/* The silent film loads only when requested. The link works without JS. */
+const intro = document.querySelector('#intro');
+const film = intro.querySelector('video');
+document.querySelector('#intro-play').addEventListener('click', event => {
+  if (!intro.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  intro.showModal();
+  film.src = event.currentTarget.href;
+  film.play().catch(() => {});
+});
+intro.addEventListener('close', () => film.pause());
+film.addEventListener('ended', () => intro.close());
+
+// Avoid loading the third-party tour embed on the first screen.
+const tour = document.querySelector('.shows-widget');
+const tourObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  tourObserver.disconnect();
+  const widget = document.createElement('script');
+  widget.src = 'https://widgetv3.bandsintown.com/main.min.js';
+  document.body.append(widget);
+}, {rootMargin: '600px'});
+tourObserver.observe(tour);
+
+// Keep the two large concert images out of the initial request queue.
+const posterObserver = new IntersectionObserver(entries => {
+  for (const {isIntersecting, target} of entries) {
+    if (!isIntersecting) continue;
+    if (target.dataset.poster) target.poster = target.dataset.poster;
+    else target.style.setProperty('--concert-background', 'url("/assets/pexels-prakhar-bansal-230481-732223.jpg")');
+    posterObserver.unobserve(target);
+  }
+}, {rootMargin:'900px'});
+document.querySelectorAll('.poster-break, video[data-poster]').forEach(el => posterObserver.observe(el));
