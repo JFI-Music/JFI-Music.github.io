@@ -19,10 +19,10 @@
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     gtag('js', new Date());
+    // The Google tag supplies the single page view on configuration.
     gtag('config', id, {
-      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false
+      allow_google_signals: false, allow_ad_personalization_signals: false
     });
-    gtag('event', 'page_view', {...page, send_to: id});
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
