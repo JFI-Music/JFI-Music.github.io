@@ -365,3 +365,9 @@ footer>p:not(.thank-you,.copyright) { max-width:840px; margin:0 auto 25px; color
   .realm-scene h1 {font-size:7vh;margin-bottom:8px}
   .hero-links,.release-links {margin-top:10px}
 }
+
+@media(max-height:640px) and (max-width:700px) and (orientation:portrait) {
+  .realm-scene .hero-mark {width:25vw;margin-bottom:8px}
+  .hero.realm-scene {padding:70px 14px 130px}
+  .hero-links,.release-links {margin-top:12px}
+}

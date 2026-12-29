@@ -1,74 +1,101 @@
-// Set only IDs verified in JFI's accounts. The tour widget owns its own tags.
+// JFI Music web stream. The tour widget has its own unrelated tags.
 (() => {
-  const ids = { ga4: '', ads: '', pixel: '' };
+  const id = 'G-WZVDNK1MG0';
+  const key = 'jfi-measurement';
   const layer = window.dataLayer = window.dataLayer || [];
-  const configured = ids.ga4 || ids.ads || ids.pixel;
-  const load = src => {
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = src;
-    document.head.append(tag);
-  };
+  const page = {page_path: location.pathname, page_title: document.title};
   let enabled = false;
-  const gtag = function () { layer.push(arguments); };
-  const track = (event, data = {}) => {
-    layer.push({event, ...data});
-    if (!enabled) return;
-    if (ids.ga4) gtag('event', event, {...data, send_to: ids.ga4});
-    if (ids.ads && event === 'page_view') gtag('event', event, {send_to: ids.ads});
-    if (ids.pixel) {
-      if (event === 'page_view') window.fbq('track', 'PageView');
-      else window.fbq('trackCustom', event, data);
-    }
-  };
+  let choice;
+  try { choice = localStorage.getItem(key); } catch {}
+
+  function gtag() { layer.push(arguments); }
+
   function enable() {
     if (enabled) return;
     enabled = true;
-    if (ids.ga4 || ids.ads) {
-      window.gtag = gtag;
-      gtag('js', new Date());
-      for (const id of [ids.ga4, ids.ads].filter(Boolean)) gtag('config', id, {send_page_view: false});
-      load('https://www.googletagmanager.com/gtag/js?id=' + (ids.ga4 || ids.ads));
-    }
-    if (ids.pixel) {
-      const fbq = window.fbq = function () {
-        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
-        else fbq.queue.push(arguments);
-      };
-      Object.assign(fbq, {queue: [], loaded: true, version: '2.0', push: fbq});
-      window._fbq = fbq;
-      fbq('init', ids.pixel);
-      load('https://connect.facebook.net/en_US/fbevents.js');
-    }
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', id, {
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false
+    });
+    gtag('event', 'page_view', {...page, send_to: id});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(tag);
   }
-  const page = {page_path: location.pathname, page_title: document.title};
-  if (configured) {
-    let choice;
-    try { choice = localStorage.getItem('jfi-measurement'); } catch {}
-    if (choice === 'yes') enable();
-    const settings = document.createElement('button');
-    settings.textContent = 'Privacy choices';
-    settings.style.cssText = 'background:#130c20;color:white;padding:10px;border:1px solid #9877b1;cursor:pointer';
-    document.querySelector('footer').append(settings);
-    const prompt = document.createElement('dialog');
-    prompt.style.cssText = 'max-width:min(90vw,420px);padding:24px;color:white;background:#150f20;border:1px solid #9775b1';
-    prompt.innerHTML = '<form method="dialog"><strong>Optional measurement</strong><p>Allow JFI to use analytics and advertising cookies from Google and Meta to measure visits and interactions? Change this anytime under Privacy choices.</p><button value="no">Decline</button> <button value="yes">Allow</button></form>';
-    document.body.append(prompt);
-    settings.onclick = () => { prompt.returnValue = ''; prompt.showModal(); };
-    prompt.onclose = () => {
-      if (!prompt.returnValue) return;
-      try { localStorage.setItem('jfi-measurement', prompt.returnValue); } catch {}
-      if (prompt.returnValue === 'yes' && !enabled) { enable(); track('page_view', page); }
-      if (prompt.returnValue === 'no' && enabled) location.reload();
-    };
-    if (!choice) prompt.show();
-  }
-  track('page_view', page);
+
+  // No Google Analytics script, cookies or event requests before a visitor opts in.
+  const styles = document.createElement('style');
+  styles.textContent = `
+    .jfi-privacy, .jfi-consent button {font:500 13px/1.4 Montserrat,Arial,sans-serif;cursor:pointer}
+    .jfi-privacy {background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:#dbcaf5;padding:12px}
+    .jfi-consent {position:fixed;z-index:110;inset:auto 16px 16px auto;margin:0;
+      width:min(360px,calc(100vw - 32px));max-height:85svh;overflow:auto;
+      border:1px solid #a07ace87;border-radius:18px;background:#100b19;color:#fff;
+      padding:18px;box-sizing:border-box;box-shadow:0 8px 45px #000a;text-align:left;
+      font:400 14px/1.5 Montserrat,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+    .jfi-consent p {font:inherit;color:#e3dbed;margin:0 0 14px}
+    .jfi-consent form {display:flex;gap:12px}
+    .jfi-consent button {flex:1;background:#291b39;color:#fff;border:1px solid #ae86df;
+      padding:10px;border-radius:30px;min-height:42px}
+    @media(max-height:550px) and (min-width:600px) {
+      .jfi-consent[open] {display:flex;align-items:center;gap:14px;inset:auto 10px 8px auto;
+        width:min(560px,calc(100vw - 20px));padding:10px;font-size:12px}
+      .jfi-consent[open] p {margin:0}
+      .jfi-consent form {flex:0 0 228px}
+      .jfi-consent button {white-space:nowrap;font-size:12px}
+    }
+    .jfi-consent button:hover,.jfi-consent button:focus-visible {background:#493365}
+    @media(max-width:700px) { .jfi-consent {inset:auto 8px 8px auto;width:calc(100vw - 16px);padding:12px;font-size:12px}
+      .jfi-consent p {margin-bottom:8px} }
+  `;
+  document.head.append(styles);
+  const settings = document.createElement('button');
+  settings.className = 'jfi-privacy';
+  settings.textContent = 'Privacy choices';
+  document.querySelector('footer').append(settings);
+  const prompt = document.createElement('dialog');
+  prompt.className = 'jfi-consent';
+  prompt.setAttribute('aria-label', 'Optional website analytics');
+  prompt.innerHTML = '<p>Allow Google Analytics cookies to measure visits and clicks?</p><form method="dialog"><button value="no">Decline</button><button value="yes">Allow analytics</button></form>';
+  document.body.append(prompt);
+  settings.onclick = () => {
+    if (!prompt.open) { prompt.returnValue = ''; prompt.showModal(); }
+    else prompt.querySelector('button').focus();
+  };
+  prompt.onclose = () => {
+    const decision = prompt.returnValue;
+    if (!decision) return;
+    try { localStorage.setItem(key, decision); } catch {}
+    if (decision === 'yes') enable();
+    else if (enabled) {
+      enabled = false;
+      window['ga-disable-' + id] = true;
+      for (const cookie of document.cookie.split(';')) {
+        const name = cookie.split('=')[0].trim();
+        if (name !== '_ga' && name !== '_ga_' + id.slice(2)) continue;
+        for (const scope of ['', ';Domain=jfimusic.com']) {
+          document.cookie = name + '=;Max-Age=0;Path=/' + scope;
+        }
+      }
+      location.reload();
+    }
+  };
+  layer.push({event: 'page_view', ...page});
+  if (choice === 'yes') enable();
+  else if (choice !== 'no') prompt.show();
+
+  // Keep the local scroll signal. GA4 enhanced measurement sends its own scroll event.
   function onScroll() {
-    const range = document.documentElement.scrollHeight - innerHeight;
-    if (range <= 0 || scrollY < range * 0.9) return;
+    const height = document.documentElement.scrollHeight;
+    if (height <= innerHeight || scrollY + innerHeight < height * 0.9) return;
     removeEventListener('scroll', onScroll);
-    track('scroll', {percent_scrolled: 90});
+    layer.push({event: 'scroll', percent_scrolled: 90});
   }
   addEventListener('scroll', onScroll, {passive: true});
   document.addEventListener('click', e => {
@@ -78,7 +105,11 @@
     const shop = url.hostname === 'jfi-shop.fourthwall.com' ||
       (url.origin === location.origin && url.pathname.startsWith('/shop/') && !link.hash);
     const event = shop ? 'shop_click' : link.dataset.event ||
-      (url.pathname === '/epk/' ? 'press_kit_click' : '');
-    if (event) track(event, {destination: url.protocol === 'mailto:' ? 'email' : url.hostname + url.pathname});
+      (url.pathname === '/epk/' ? 'press_kit_click' :
+        url.pathname.startsWith('/releases/') ? 'release_click' : '');
+    if (!event) return;
+    const destination = url.protocol === 'mailto:' ? 'email' : url.hostname + url.pathname;
+    layer.push({event, destination});
+    if (enabled) gtag('event', event, {destination, send_to: id});
   });
 })();
