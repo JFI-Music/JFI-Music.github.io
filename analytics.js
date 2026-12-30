@@ -18,6 +18,8 @@
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
+    // Preserve consented visits as fans move from JFI to the merch store.
+    gtag('set', 'linker', {domains: ['jfi-shop.fourthwall.com']});
     gtag('js', new Date());
     // The Google tag supplies the single page view on configuration.
     gtag('config', id, {
@@ -62,7 +64,7 @@
   const prompt = document.createElement('dialog');
   prompt.className = 'jfi-consent';
   prompt.setAttribute('aria-label', 'Optional website analytics');
-  prompt.innerHTML = '<p>Allow Google Analytics cookies to measure visits and clicks?</p><form method="dialog"><button value="no">Decline</button><button value="yes">Allow analytics</button></form>';
+  prompt.innerHTML = '<p>Allow Google Analytics cookies to measure visits, clicks and merch purchases across JFI and our Fourthwall shop?</p><form method="dialog"><button value="no">Decline</button><button value="yes">Allow analytics</button></form>';
   document.body.append(prompt);
   settings.onclick = () => {
     if (!prompt.open) { prompt.returnValue = ''; prompt.showModal(); }
@@ -102,7 +104,16 @@
     const link = e.target.closest('a[href]');
     if (!link) return;
     const url = new URL(link.href);
-    const shop = url.hostname === 'jfi-shop.fourthwall.com' ||
+    const storefront = url.hostname === 'jfi-shop.fourthwall.com';
+    // If Google didn't link the session on mousedown, identify the JFI referral.
+    if (enabled && storefront && !url.searchParams.has('_gl') && !url.searchParams.has('utm_source')) {
+      url.searchParams.set('utm_source', 'jfimusic.com');
+      url.searchParams.set('utm_medium', 'referral');
+      url.searchParams.set('utm_campaign', 'jfi_merch');
+      url.searchParams.set('utm_content', location.pathname);
+      link.href = url.href;
+    }
+    const shop = storefront ||
       (url.origin === location.origin && url.pathname.startsWith('/shop/') && !link.hash);
     const event = shop ? 'shop_click' : link.dataset.event ||
       (url.pathname === '/epk/' ? 'press_kit_click' :
