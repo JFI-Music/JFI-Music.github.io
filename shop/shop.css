@@ -150,3 +150,8 @@ footer p:last-child{width:100%;margin:0}
 .product-copy h3 a:hover,.preview-link:hover{text-decoration:underline}
 .preview-link{display:inline-block;margin-top:18px;color:#dcc3ff;text-underline-offset:4px}
 .product-card{scroll-margin-top:90px}
+
+.tee-feature{display:block;filter:drop-shadow(0 16px 32px #bb46ff55);transform:rotate(4deg)}
+.tee-feature img,.tee-design{display:block;width:100%;height:auto}
+.tee-design{position:relative;z-index:1;max-height:440px;object-fit:contain}
+#our-name-is-jfi-tee:target{outline:2px solid #ff72db}
